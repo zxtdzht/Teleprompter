@@ -3,7 +3,7 @@
 ![.NET 9](https://img.shields.io/badge/.NET-9.0--windows-512BD4?logo=dotnet)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows)
 ![Version](https://img.shields.io/badge/version-v1.0.0-blue)
-![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 一款绿色免安装的 Windows 提词器，兼容 **Windows 10 / Windows 11**。基于 WPF（.NET 9）开发，可选定任意已连接显示器全屏置顶输出提词画面，适合直播口播、视频录制、演讲等场景。
 
@@ -97,4 +97,4 @@ dotnet publish -c Release -r win-x64 -o ..\..\publish\win-x64
 
 ## 许可
 
-Copyright © 2026 YZCC.NET. All rights reserved. 详见 [LICENSE](LICENSE)。
+本项目采用 [MIT License](LICENSE) 开源许可。Copyright © 2026 YZCC.NET。
