@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Teleprompter</AssemblyName>
+    <RootNamespace>Teleprompter</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>城主</Authors>
+    <Product>提词器</Product>
+    <ApplicationIcon Condition="Exists('Resources\app.ico')">Resources\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <!-- WPF 应用的 Per-Monitor DPI 感知通过 app.manifest 声明，WinForms 分析器的 WFO0003 提示不适用本项目 -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- 发布绿色单文件版：dotnet publish -c Release -r win-x64 -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- 资源嵌入：程序图标由 tools/make_icon.py 生成（纯 Python 标准库，无第三方依赖） -->
+  <Target Name="GenerateAppIcon" BeforeTargets="BeforeBuild" Condition="!Exists('Resources\app.ico')">
+    <Exec Command="python tools\make_icon.py" ContinueOnError="true" />
+  </Target>
+
+</Project>
